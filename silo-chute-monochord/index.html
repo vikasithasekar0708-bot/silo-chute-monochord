@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>SILO-CHUTE MONOCHORD – Physics Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header>
+      <div><span class="eyebrow">GRAIN ELEVATOR // UNIT 07</span><h1>SILO-CHUTE <strong>MONOCHORD</strong></h1></div>
+      <div class="status-lights"><i></i><i></i><i></i></div>
+    </header>
+
+    <section class="hud">
+      <div class="hud-card"><span>LEVEL</span><b id="levelValue">01</b></div>
+      <div class="hud-card target-card"><span>TARGET RATIO</span><b id="ratioValue">3:2</b></div>
+      <div class="hud-card"><span>PROGRESS</span><b id="progressValue">0 / 3</b></div>
+      <div class="hud-card"><span>SCORE</span><b id="scoreValue">0000</b></div>
+      <div class="hud-card"><span>TIME</span><b id="timeValue">01:15</b></div>
+      <button id="pauseBtn" class="icon-btn" title="Pause">Ⅱ</button>
+      <button id="restartBtn" class="icon-btn" title="Restart">↻</button>
+    </section>
+
+    <section class="machine">
+      <canvas id="gameCanvas" width="1000" height="620" aria-label="Silo Chute Monochord game"></canvas>
+
+      <div id="homeScreen" class="overlay visible home-screen">
+        <div class="home-content">
+          <div class="home-mark">
+            <span class="mark-ring ring-one"></span>
+            <span class="mark-ring ring-two"></span>
+            <span class="mark-core">S</span>
+          </div>
+          <span class="eyebrow">GRAIN ELEVATOR // UNIT 07</span>
+          <h2>SILO-CHUTE <strong>MONOCHORD</strong></h2>
+          <p>Calibrate the rhythm. Divide the lanes. Restore the elevator flow.</p>
+          <div class="home-stats"><span><b>02</b> LEVELS</span><span><b>05</b> CALIBRATIONS</span><span><b>01</b> OBJECTIVE</span></div>
+          <button id="demoBtn" class="primary-btn home-btn">ENTER GAME <span>→</span></button>
+        </div>
+      </div>
+
+      <div id="instructions" class="overlay">
+        <div class="panel instruction-panel">
+          <span class="eyebrow">OPERATING MANUAL</span>
+          <h2>CALIBRATE THE MONOCHORD</h2>
+          <p>Drag the movable bridge or use <kbd>A</kbd><kbd>D</kbd> to divide the string. Fire energy balls, steer them with angled bumpers, and reach the target ratio.</p>
+          <div class="manual-grid"><div><b>01</b><span>Position bridge</span></div><div><b>02</b><span>Press <kbd>SPACE</kbd></span></div><div><b>03</b><span>Reach target drops</span></div></div>
+          <button id="startBtn" class="primary-btn">START CALIBRATION</button>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="overlay">
+        <div class="panel"><span class="eyebrow">SYSTEM HOLD</span><h2>PAUSED</h2><button id="resumeBtn" class="primary-btn">RESUME</button></div>
+      </div>
+
+      <div id="winScreen" class="overlay">
+        <div class="panel"><span class="eyebrow">CALIBRATION CONFIRMED</span><h2 id="winTitle">LEVEL COMPLETE</h2><p id="winMessage"></p><button id="nextBtn" class="primary-btn">NEXT LEVEL</button></div>
+      </div>
+
+      <div id="loseScreen" class="overlay">
+        <div class="panel"><span class="eyebrow">SYSTEM FAULT</span><h2>TARGET FAILED</h2><p id="loseMessage"></p><button id="retryBtn" class="primary-btn">RETRY CALIBRATION</button></div>
+      </div>
+
+      <div id="goScreen" class="overlay">
+        <div class="panel">
+          <span class="eyebrow">SYSTEM READY</span>
+          <h2>PRESS GO</h2>
+          <p>The calibration timer starts when you are ready.</p>
+          <button id="goBtn" class="primary-btn">GO</button>
+        </div>
+      </div>
+
+      <div class="touch-controls"><button id="leftBtn">◀</button><button id="launchBtn">FIRE</button><button id="rightBtn">▶</button></div>
+
+      <div class="theme-picker" aria-label="Calm background color">
+        <span>COLOR</span>
+        <button type="button" class="theme-dot sage active" data-theme="sage" aria-label="Sage calm theme"></button>
+        <button type="button" class="theme-dot blue" data-theme="blue" aria-label="Blue calm theme"></button>
+        <button type="button" class="theme-dot sand" data-theme="sand" aria-label="Sand calm theme"></button>
+        <button type="button" class="theme-dot slate" data-theme="slate" aria-label="Slate calm theme"></button>
+      </div>
+
+      <div class="font-picker" aria-label="Font color">
+        <span>FONT</span>
+        <button type="button" class="font-dot cream active" data-font="cream" aria-label="Cream font"></button>
+        <button type="button" class="font-dot blue" data-font="blue" aria-label="Blue font"></button>
+        <button type="button" class="font-dot sage" data-font="sage" aria-label="Sage font"></button>
+        <button type="button" class="font-dot rose" data-font="rose" aria-label="Rose font"></button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
